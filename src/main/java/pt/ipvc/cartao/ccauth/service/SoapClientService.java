@@ -11,7 +11,7 @@ import java.util.Base64;
 public class SoapClientService {
 
     private static final Dotenv dotenv = Dotenv.load();
-    private static final String WSDL_URL = dotenv.get("WSDL_URL");
+    //private static final String WSDL_URL = dotenv.get("WSDL_URL");
     private static final String USERNAME = dotenv.get("USERNAME_");
     private static final String PASSWORD = dotenv.get("PASSWORD");
 
@@ -28,8 +28,8 @@ public class SoapClientService {
             bp.getRequestContext().put(BindingProvider.PASSWORD_PROPERTY, PASSWORD);
 
             // Timeout (opcional)
-            bp.getRequestContext().put("com.sun.xml.internal.ws.connect.timeout", 10000);
-            bp.getRequestContext().put("com.sun.xml.internal.ws.request.timeout", 10000);
+            bp.getRequestContext().put("com.sun.xml.internal.ws.connect.timeout", "10000");
+            bp.getRequestContext().put("com.sun.xml.internal.ws.request.timeout", "10000");
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -54,7 +54,7 @@ public class SoapClientService {
 
     public static SignResult validateOtp(String encryptedOtp, String processId, byte[] applicationId) {
 
-        SignResponse response = port.validateOtp(encryptedOtp, processId, applicationId, false);
+        SignResponse response = port.validateOtp(encryptedOtp, processId, applicationId, Boolean.valueOf(false));
 
         if (response == null) {
             throw new IllegalArgumentException("Response is null");

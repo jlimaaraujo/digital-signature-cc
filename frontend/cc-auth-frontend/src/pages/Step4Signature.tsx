@@ -122,7 +122,7 @@ export default function Step4Signature() {
                 }
             }
 
-            const signResponse = await fetch('http://localhost:8080/api/signature/sign', {
+            const signResponse = await fetch('/apps/ptdigitalsignature/api/proxy/sign', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

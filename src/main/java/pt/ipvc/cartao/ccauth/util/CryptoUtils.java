@@ -8,7 +8,6 @@ import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.Base64;
 import javax.crypto.Cipher;
-import javax.xml.bind.DatatypeConverter;
 
 public class CryptoUtils {
 

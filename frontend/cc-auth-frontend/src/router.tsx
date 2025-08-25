@@ -22,4 +22,4 @@ export const router = createBrowserRouter([
             { path: '/step7', element: <Step6Result /> },
         ],
     },
-]);
+], { basename: '/index.php/apps/ptdigitalsignature' });

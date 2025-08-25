@@ -8,8 +8,6 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -33,7 +31,6 @@ public class FileCleanupService {
 
             long currentTime = System.currentTimeMillis();
             long maxAgeMillis = TimeUnit.HOURS.toMillis(maxAgeHours);
-            int deletedCount = 0;
 
             // Percorrer todos os ficheiros no diretório
             try (DirectoryStream<Path> stream = Files.newDirectoryStream(outputPath, "signed_*.pdf")) {
@@ -44,7 +41,6 @@ public class FileCleanupService {
 
                         if (fileAge > maxAgeMillis) {
                             Files.delete(file);
-                            deletedCount++;
                         }
                     } catch (IOException e) {
                         System.err.println("Error processing file " + file.getFileName() + ": " + e.getMessage());

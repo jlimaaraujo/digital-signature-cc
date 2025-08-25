@@ -32,7 +32,7 @@ export default function Step2EscolhaDocumento() {
             // Converter o ficheiro para ArrayBuffer (bytes)
             const arrayBuffer = await file.arrayBuffer();
 
-            const response = await fetch('http://localhost:8080/api/signature/hash', {
+            const response = await fetch('/apps/ptdigitalsignature/api/proxy/hash', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/octet-stream',

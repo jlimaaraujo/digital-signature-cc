@@ -344,7 +344,7 @@ public class SignatureService {
         }
     }
 
-    private void debugSignature(byte[] signature) {
+    /*private void debugSignature(byte[] signature) {
         try {
             System.out.println("\n=== DEBUG ASSINATURA CMD ===");
             System.out.println("Tamanho: " + signature.length + " bytes");
@@ -376,7 +376,7 @@ public class SignatureService {
         } catch (Exception e) {
             System.err.println("Erro no debug: " + e.getMessage());
         }
-    }
+    }*/
 
 
     private X509Certificate parseCertificate(String certificateString) {

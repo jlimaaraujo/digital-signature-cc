@@ -8,6 +8,13 @@ export default defineConfig({
     include: ['react-pdf', 'pdfjs-dist']
   },
   build: {
+    rollupOptions: {
+      output: {
+        format: 'iife',
+        entryFileNames: 'index.js',
+      },
+    },
+    outDir: 'build',
     commonjsOptions: {
       include: [/react-pdf/, /pdfjs-dist/, /node_modules/]
     }

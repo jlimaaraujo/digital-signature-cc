@@ -4,7 +4,7 @@ import { RouterProvider } from 'react-router-dom';
 import { router } from './router';
 import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+ReactDOM.createRoot(document.getElementById('ptdigitalsignature')!).render(
   <React.StrictMode>
     <RouterProvider router={router} />
   </React.StrictMode>

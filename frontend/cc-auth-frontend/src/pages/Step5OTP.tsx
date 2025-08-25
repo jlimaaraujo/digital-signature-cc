@@ -114,7 +114,7 @@ export default function Step5OTP() {
             };
 
             // Chamar o endpoint de validação OTP com todos os dados necessários
-            const response = await fetch('http://localhost:8080/api/signature/validate-otp', {
+            const response = await fetch('/apps/ptdigitalsignature/api/proxy/validate-otp', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -173,7 +173,7 @@ export default function Step5OTP() {
                 return;
             }
 
-            const response = await fetch('http://localhost:8080/api/signature/resend-otp', {
+            const response = await fetch('/apps/ptdigitalsignature/api/proxy/resend-otp', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
